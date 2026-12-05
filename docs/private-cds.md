@@ -69,7 +69,8 @@ OMATTR(scscp1.call_id              → "42",
 
   GIAC's settings are declared with the role `semantic-attribution`: they
   change GIAC's answers, so a reader must not drop them.
-- **The answer is `scscp1.procedure_completed`**, holding the result in
+- **The answer is `scscp1.procedure_completed`** (the full contract of an
+  evaluator is in [requests.md](requests.md)), holding the result in
   official symbols, with GIAC's messages as `scscp1.info_message`. A failure
   is `scscp1.procedure_terminated` with `scscp1.error_system_specific`.
 - **The result's relation to the request is the one the CD gives, under the

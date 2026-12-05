@@ -5,6 +5,7 @@
 ## Docs
 
 - [README](README.md): what is mapped, what is refused, how to use the table
+- [Evaluating requests](docs/requests.md): the answer to a scscp1.procedure_call (procedure_completed or procedure_terminated), and the requests corpus test/fixtures/requests.json
 - [Private CDs](docs/private-cds.md): giac_math1 and giac_procedures1, requests to GIAC (and prog1.assignment) inside scscp1.procedure_call, the rules for readers
 - [Corpus](docs/fixtures.md): the shared test cases of OpenMath read into GIAC (test/fixtures/openmath-to-giac.json)
 - [Format](docs/format.md): leaves, maps, patterns (placeholders, apply, bind), directions, status, refused entries, GIAC input forms

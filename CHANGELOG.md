@@ -17,6 +17,15 @@ structure.
   OpenMath's Official directory, declares `experimental`).
 
 ### Added
+- **Evaluating requests** (`docs/requests.md`): the contract of a program
+  that answers a `scscp1.procedure_call` with `procedure_completed` (the
+  result in OpenMath, the `call_id`, GIAC's messages as `info_message`) or
+  `procedure_terminated` (`error_system_specific` with the reason), never an
+  exception; premises and complex mode for the call only; an option the
+  evaluator cannot apply (`option_runtime`) terminates rather than being
+  ignored; `series` answers the part before the order term. The requests
+  corpus `test/fixtures/requests.json` (14 cases), checked against the table
+  (`just test`) and, for the completed ones, in GIAC (`just test-giac`).
 - **Private CDs of JuliaGiac**, in `docs/cd/`, with their own base
   `https://juliagiac.github.io/giac-openmath/cd`, pinned by SHA-256:
   `giac_math1` (`sign`, defined by formal properties) and `giac_procedures1`
