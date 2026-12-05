@@ -54,7 +54,8 @@ evalf, series, desolve) and assignment (`prog1.assignment`), in the private
 CD `giac_procedures1`, valid only inside an SCSCP-style
 `scscp1.procedure_call`. Readers use them only when their caller enables
 them; claims and evidence stay in official symbols. See
-[docs/private-cds.md](docs/private-cds.md).
+[docs/private-cds.md](docs/private-cds.md). How an evaluator answers a
+request, and the requests corpus that tests it: [docs/requests.md](docs/requests.md).
 
 ## A shared corpus
 

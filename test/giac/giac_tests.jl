@@ -103,3 +103,27 @@ end
         @test Giac.is_valid_command(o["giac"]) || o["giac"] == "timeout"
     end
 end
+
+@testitem "each completed request: its GIAC source, under its settings, has its value" tags = [:giac] setup = [GiacTable] begin
+    using JSON
+    requests = JSON.parsefile(joinpath(@__DIR__, "..", "fixtures", "requests.json"))
+    function same(a, b)
+        x, y = giac_eval(a), giac_eval(b)
+        string(x) == string(y) && return true
+        d = try string(Giac.Commands.simplify(x - y)) catch; "" end
+        return d in ("0", "0.0")
+    end
+    for c in requests["cases"]
+        haskey(c, "completed") || continue
+        e = c["completed"]
+        conditions = [occursin(",", a) ? (giac_eval(split(a, ",")[1]) => Symbol(strip(split(a, ",")[2]))) : giac_eval(a)
+                      for a in get(e, "assume", String[])]
+        result = Giac.with_settings(; (haskey(e, "complex_mode") ? (; complex_mode = e["complex_mode"]) : (;))...) do
+            Giac.assuming(conditions...) do
+                string(giac_eval(e["giac_source"]))
+            end
+        end
+        @test same(result, e["value"])
+    end
+    giac_eval("purge(a)")
+end
